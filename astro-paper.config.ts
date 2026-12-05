@@ -6,7 +6,7 @@ export default defineAstroPaperConfig({
     title: "WavesForex",
     description: "Independent Forex education, financial market insights, gold and currency guides, and practical trading resources.",
     author: "Asim Malik",
-    profile: "https://satna.ing",
+    profile: "https://wavesforex.com/about/",
     ogImage: "default-og.jpg",
     lang: "en",
     timezone: "Asia/kolkata",
@@ -30,9 +30,7 @@ export default defineAstroPaperConfig({
   },
   socials: [
     { name: "github",   url: "https://github.com/asim1986" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "mail",     url: "mailto:realwavesfx@gmail.com" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
