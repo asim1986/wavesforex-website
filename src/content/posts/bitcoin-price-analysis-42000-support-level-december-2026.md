@@ -13,7 +13,7 @@ description: "Bitcoin is testing the $42,000 area after a sharp decline. Here ar
 
 <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&fm=jpg&w=1600&q=85" alt="Bitcoin coin representing the cryptocurrency market" width="1600" height="900" loading="eager" decoding="async" style="display:block;width:100%;height:auto;max-width:100%;border-radius:12px;" />
 
-*Featured image: Bitcoin-themed photography via [Unsplash](https://unsplash.com/photos/bitcoin-coin-on-black-background-9Iуляр). See the [Unsplash License](https://unsplash.com/license).*
+*Featured image: Bitcoin-themed photography via [Unsplash](https://unsplash.com/s/photos/bitcoin). See the [Unsplash License](https://unsplash.com/license).*
 
 Bitcoin (BTC) is trading near a closely watched support area around **$42,000**, a level that has become an important reference point after the cryptocurrency's sharp recent decline. With volatility elevated and the broader technical picture under pressure, market participants are assessing whether buyers can defend this zone or whether a sustained break could expose lower price areas.
 
