@@ -9,27 +9,38 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  author?: string;
 };
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
+const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime, author } =
   Astro.props;
+
+const pageURL = canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title ?? site.title,
+  description,
   image: ogImage,
+  mainEntityOfPage: pageURL,
+  inLanguage: site.lang ?? "en",
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
     {
       "@type": "Person",
-      name: site.author,
+      name: author ?? site.author,
       ...(site.profile && { url: site.profile }),
     },
   ],
+  publisher: {
+    "@type": "Organization",
+    name: site.title,
+    url: site.url,
+  },
 };
 
 // JSON.stringify leaves `<` alone, so a title containing `</script>` would
@@ -44,6 +55,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    {ogImage && <meta property="og:image:alt" content={title ?? site.title} />}
 
     {
       pubDatetime && (
