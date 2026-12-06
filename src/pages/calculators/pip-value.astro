@@ -4,7 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 
 const title = "Forex Pip Value Calculator | WavesForex";
-const description = "Calculate the value of a forex pip in your trading account currency. Choose a currency pair, exchange rate, position size and account currency.";
+const description = "Calculate XAUUSD gold pip value, estimated trade profit or loss, and a lot size based on your capital.";
 ---
 
 <Layout title={title} description={description}>
@@ -30,8 +30,9 @@ const description = "Calculate the value of a forex pip in your trading account 
             <input type="text" value="XAUUSD — Gold / US Dollar" readonly />
           </div>
           <div class="two-cols">
+            <label class="field"><span>Account capital (USD)</span><input id="capital" type="number" min="1" step="1" value="1000" required /><small>Suggested lot size: 0.10 for $1,000 capital (your 0.01 per $100 rule).</small><strong id="suggested-lot" class="suggested-lot">Suggested lot: 0.10</strong><button type="button" id="apply-suggested" class="apply-button">Use suggested lot</button></label>
             <label class="field"><span>Gold price ($)</span><input id="rate" type="number" min="0.01" step="0.01" value="3200" required /><small>Enter the current XAUUSD price from your broker.</small></label>
-            <label class="field"><span>Lot size</span><input id="lots" type="number" min="0.01" max="1000" step="0.01" value="0.01" required /><small>0.01 lot = 1 ounce, based on a 100 oz standard lot.</small></label>
+            <label class="field"><span>Lot size</span><input id="lots" type="number" min="0.001" max="1000" step="0.001" value="0.10" required /><small>Lot size can be adjusted manually or filled from your capital-based estimate.</small></label>
           </div>
           <div class="two-cols">
             <label class="field"><span>Entry price ($)</span><input id="entry" type="number" min="0.01" step="0.01" value="3200" required /></label>
@@ -47,8 +48,10 @@ const description = "Calculate the value of a forex pip in your trading account 
         <p class="eyebrow">Your result · XAUUSD</p>
         <h2>Estimated trade P/L</h2>
         <p class="result-caption">Based on the entry, exit and lot size entered</p>
-        <div class="result-number"><span id="profit">$1.00</span><span>USD</span></div>
+        <div class="result-number"><span id="profit" class="pl-positive">$10.00</span><span>USD</span></div>
         <div class="result-details">
+          <div><span>Account capital</span><strong id="capital-result">$1,000.00</strong></div>
+          <div><span>Suggested lot size</span><strong id="suggested-result">0.10 lot</strong></div>
           <div><span>Pip value</span><strong id="pip-value">$0.10 / pip</strong></div>
           <div><span>Price movement</span><strong id="price-move">$1.00</strong></div>
           <div><span>Movement in pips</span><strong id="pips">10 pips</strong></div>
@@ -64,7 +67,7 @@ const description = "Calculate the value of a forex pip in your trading account 
         <p class="eyebrow">The XAUUSD formula</p><h2>How gold pip value works</h2>
         <p>This calculator defines one gold pip as a $0.10 movement in XAUUSD. It assumes one standard lot represents 100 ounces of gold.</p>
         <div class="formula">Pip value = Lot size × 100 oz × $0.10</div>
-        <p>For 0.01 lot, the position represents 1 ounce. Each $0.10 move is worth $0.10, while a $1.00 move equals 10 pips and is worth $1.00 (before trading costs).</p>
+        <p>For 0.01 lot, the position represents 1 ounce. Each $0.10 move is worth $0.10, while a $1.00 move equals 10 pips and is worth $1.00 (before trading costs). The capital-based lot estimate follows the rule: lot size = account capital ÷ 10,000. For example, $1,000 gives 0.10 lot and $100 gives 0.01 lot. This is a sizing rule supplied for this calculator, not a risk-based recommendation.</p>
       </article>
       <article>
         <p class="eyebrow">Example</p><h2>Gold moves from $3,200 to $3,201</h2>
@@ -81,8 +84,8 @@ const description = "Calculate the value of a forex pip in your trading account 
   .calculator-page{padding-top:2rem;padding-bottom:4rem}.breadcrumb{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:2rem;color:var(--muted-foreground);font-size:.82rem}.breadcrumb a:hover{color:var(--accent)}
   .intro{max-width:760px;margin:0 auto 2rem;text-align:center}.eyebrow{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{margin:.55rem 0 .8rem;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;font-weight:800;letter-spacing:-.045em}.intro>p:last-child{color:var(--foreground-soft);font-size:1.05rem;line-height:1.7}
   .calculator{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}.form-panel{padding:clamp(1.2rem,3vw,2rem)}.form-panel h2,.result-panel h2,.explain h2{margin:.25rem 0 1.3rem;font-size:1.35rem;font-weight:750;letter-spacing:-.025em}.field{display:flex;flex-direction:column;gap:.45rem;margin-top:1rem;color:var(--foreground);font-size:.88rem;font-weight:650}.field input,.field select{width:100%;min-height:46px;border:1px solid var(--border);border-radius:9px;background:var(--background);color:var(--foreground);padding:.65rem .75rem;font:inherit;font-weight:450}.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:2px}.field small{color:var(--muted-foreground);font-size:.73rem;font-weight:400;line-height:1.45}.two-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.conversion-field{padding:1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft)}.conversion-field[hidden]{display:none}
-  .calculate-button{display:flex;width:100%;justify-content:center;gap:.6rem;margin-top:1.5rem;border:0;border-radius:10px;background:var(--accent);color:white;padding:.9rem 1rem;font:inherit;font-weight:750;cursor:pointer}.calculate-button:hover{filter:brightness(1.08)}.error{min-height:1.3rem;margin-top:.6rem;color:#dc4545;font-size:.83rem}
-  .result-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.4rem,3vw,2rem);background:var(--surface-soft);border-inline-start:1px solid var(--border)}.result-panel h2{margin-bottom:.2rem;font-size:1.5rem}.result-caption{color:var(--muted-foreground);font-size:.82rem}.result-number{display:flex;align-items:baseline;gap:.55rem;margin:1.2rem 0 1.5rem;color:var(--accent)}.result-number span:first-child{font-size:clamp(2.5rem,5vw,3.8rem);font-weight:850;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.result-number span:last-child{font-weight:750}.result-details{border-top:1px solid var(--border)}.result-details div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.84rem}.result-details div span{color:var(--muted-foreground)}.result-details strong{text-align:right;font-variant-numeric:tabular-nums}.result-note{margin-top:1rem;color:var(--muted-foreground);font-size:.75rem;line-height:1.6}
+  .calculate-button{display:flex;width:100%;justify-content:center;gap:.6rem;margin-top:1.5rem;border:0;border-radius:10px;background:var(--accent);color:white;padding:.9rem 1rem;font:inherit;font-weight:750;cursor:pointer}.calculate-button:hover{filter:brightness(1.08)}.apply-button{align-self:flex-start;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--foreground);padding:.5rem .7rem;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}.suggested-lot{font-size:.82rem;color:var(--accent)}.error{min-height:1.3rem;margin-top:.6rem;color:#dc4545;font-size:.83rem}
+  .result-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.4rem,3vw,2rem);background:var(--surface-soft);border-inline-start:1px solid var(--border)}.result-panel h2{margin-bottom:.2rem;font-size:1.5rem}.result-caption{color:var(--muted-foreground);font-size:.82rem}.result-number{display:flex;align-items:baseline;gap:.55rem;margin:1.2rem 0 1.5rem}.result-number .pl-positive{color:#16a34a}.result-number .pl-negative{color:#dc2626}.result-number .pl-neutral{color:var(--muted-foreground)}.result-number span:first-child{font-size:clamp(2.5rem,5vw,3.8rem);font-weight:850;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.result-number span:last-child{font-weight:750}.result-details{border-top:1px solid var(--border)}.result-details div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.84rem}.result-details div span{color:var(--muted-foreground)}.result-details strong{text-align:right;font-variant-numeric:tabular-nums}.result-note{margin-top:1rem;color:var(--muted-foreground);font-size:.75rem;line-height:1.6}
   .explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.explain article{padding:1.4rem;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.explain h2{margin-bottom:.6rem}.explain article p:not(.eyebrow){margin-top:.7rem;color:var(--foreground-soft);font-size:.88rem;line-height:1.75}.formula{margin-top:1rem;border-inline-start:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface-soft);padding:.9rem 1rem;font-size:.9rem;font-weight:750}.disclaimer{margin-top:1.5rem;color:var(--muted-foreground);font-size:.76rem;line-height:1.65}
   @media(max-width:760px){.calculator{grid-template-columns:1fr}.result-panel{border-inline-start:0;border-top:1px solid var(--border)}}@media(max-width:520px){.two-cols,.explain{grid-template-columns:1fr}}
 </style>
@@ -90,14 +93,29 @@ const description = "Calculate the value of a forex pip in your trading account 
 <script>
   const form = document.querySelector<HTMLFormElement>("#pip-form");
   const priceField = document.querySelector<HTMLInputElement>("#rate");
+  const capitalField = document.querySelector<HTMLInputElement>("#capital");
+  const suggestedLotEl = document.querySelector<HTMLElement>("#suggested-lot");
+  const applySuggested = document.querySelector<HTMLButtonElement>("#apply-suggested");
   const lotsField = document.querySelector<HTMLInputElement>("#lots");
   const entryField = document.querySelector<HTMLInputElement>("#entry");
   const exitField = document.querySelector<HTMLInputElement>("#exit");
   const error = document.querySelector<HTMLElement>("#error");
   const fmt = (n:number) => new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 
+  const suggestedLot = () => {
+    const capital = Number(capitalField?.value);
+    return Number.isFinite(capital) && capital > 0 ? capital / 10000 : 0;
+  };
+  const updateSuggestedLot = () => {
+    const suggested = suggestedLot();
+    if (suggestedLotEl) suggestedLotEl.textContent = suggested > 0 ? "Suggested lot: " + suggested.toFixed(3).replace(/0+$/, "").replace(/\\.$/, "") : "Enter valid capital";
+    const set = (id:string, value:string) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    set("suggested-result", suggested > 0 ? suggested.toFixed(3).replace(/0+$/, "").replace(/\\.$/, "") + " lot" : "—");
+    set("capital-result", Number.isFinite(Number(capitalField?.value)) && Number(capitalField?.value) > 0 ? "$" + fmt(Number(capitalField?.value)) : "—");
+  };
   const calculate = () => {
     if (!lotsField || !entryField || !exitField || !priceField) return;
+    updateSuggestedLot();
     const lots = Number(lotsField.value);
     const entry = Number(entryField.value);
     const exit = Number(exitField.value);
@@ -120,7 +138,9 @@ const description = "Calculate the value of a forex pip in your trading account 
       const el = document.getElementById(id);
       if (el) el.textContent = value;
     };
-    set("profit",(profit >= 0 ? "+$" : "-$") + fmt(Math.abs(profit)));
+    const profitEl = document.getElementById("profit");
+    if (profitEl) profitEl.className = profit > 0 ? "pl-positive" : profit < 0 ? "pl-negative" : "pl-neutral";
+    set("profit",(profit > 0 ? "+$" : profit < 0 ? "-$" : "$") + fmt(Math.abs(profit)));
     set("pip-value","$" + fmt(pipValue) + " / pip");
     set("price-move",(movement >= 0 ? "+$" : "-$") + fmt(Math.abs(movement)));
     set("pips",fmt(Math.abs(pips)) + " pips " + (movement >= 0 ? "up" : "down"));
@@ -128,6 +148,11 @@ const description = "Calculate the value of a forex pip in your trading account 
     set("direction",profit > 0 ? "Profit" : profit < 0 ? "Loss" : "Break-even");
   };
 
+  applySuggested?.addEventListener("click", () => {
+    const suggested = suggestedLot();
+    if (lotsField && suggested > 0) { lotsField.value = suggested.toFixed(3); calculate(); }
+  });
+  capitalField?.addEventListener("input", updateSuggestedLot);
   form?.addEventListener("submit", event => {
     event.preventDefault();
     calculate();
