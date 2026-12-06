@@ -48,7 +48,7 @@ const description = "Calculate the value of a forex pip in your trading account 
 
           <div class="two-cols">
             <label class="field"><span>Exchange rate / price</span><input id="rate" type="number" min="0.00000001" step="any" value="1.08500" required /><small>Forex pairs load the latest available reference rate automatically. You can enter a broker price instead.</small><small id="rate-status" class="rate-status" role="status" aria-live="polite">Loading reference rates…</small></label>
-            <label class="field"><span>Position size (units)</span><input id="units" type="number" min="0.000001" step="any" value="5000" required /><small>Default: 5,000 units. Change this to match your instrument and broker.</small></label>
+            <label class="field"><span id="units-label">Position size (units)</span><input id="units" type="number" min="0.000001" step="any" value="5000" required /><small id="units-help">Default: 5,000 units. Change this to match your instrument and broker.</small></label>
           </div>
 
           <div class="two-cols">
@@ -62,8 +62,8 @@ const description = "Calculate the value of a forex pip in your trading account 
               </select>
             </label>
             <label class="field"><span>Pip size</span>
-              <select id="pip-size"><option value="0.0001" selected>0.0001 — most forex pairs</option><option value="0.01">0.01 — JPY pairs / metals (check broker)</option><option value="0.1">0.1 — custom</option><option value="1">1.0 — custom</option></select>
-              <small>For gold and silver, use your broker's definition of a pip or price step.</small>
+              <select id="pip-size"><option value="0.0001" selected>0.0001 — most forex pairs</option><option value="0.01">0.01 — JPY pairs / custom</option><option value="0.1">0.1 — Gold (XAUUSD) / custom</option><option value="1">1.0 — custom</option></select>
+              <small>For XAUUSD, this calculator uses a $0.10 pip: a $1.00 gold move equals 10 pips.</small>
             </label>
           </div>
 
@@ -98,11 +98,11 @@ const description = "Calculate the value of a forex pip in your trading account 
         <p class="eyebrow">The formula</p><h2>How pip value is calculated</h2>
         <p>For a standard forex pair, the pip value in the quote currency is the position size multiplied by the pip size. The result is then converted into your account currency when needed.</p>
         <div class="formula">Pip value = Position size × Pip size × Conversion rate</div>
-        <p>For example, 5,000 EUR/USD units with a 0.0001 pip size gives a pip value of 0.50 USD per pip when the account currency is USD.</p>
+        <p>For XAUUSD, this calculator treats position size as gold ounces (1 standard lot = 100 oz). At 0.01 lot (1 oz), a $0.10 pip is worth $0.10; a $1.00 move equals 10 pips and produces an estimated $1.00 profit or loss before costs. For example, 5,000 EUR/USD units with a 0.0001 pip size gives a pip value of 0.50 USD per pip.</p>
       </article>
       <article>
         <p class="eyebrow">Important</p><h2>Use the correct broker specifications</h2>
-        <p>Forex pip conventions are generally 0.0001 for most pairs and 0.01 for JPY pairs. Gold, silver, indices and CFDs may use different contract sizes and tick conventions. Set position size in the instrument's actual units and confirm the pip or tick definition with your broker.</p>
+        <p>Forex pip conventions are generally 0.0001 for most pairs and 0.01 for JPY pairs. For XAUUSD, this calculator uses a $0.10 pip and a 100 oz standard lot: 0.01 lot = 1 oz, so each $1.00 gold move is 10 pips and is worth $1.00 per 0.01 lot. Silver, indices and other CFDs may use different contract sizes and tick conventions. Confirm your broker's specifications.</p>
         <p>The calculator retrieves the latest available reference rates for supported currencies. These are not streaming market prices. If a rate is unavailable, enter the conversion rate manually. Gold and silver prices should be taken from your broker.</p>
       </article>
     </section>
@@ -126,6 +126,8 @@ const description = "Calculate the value of a forex pip in your trading account 
   const rateField = document.querySelector<HTMLInputElement>("#rate");
   const unitsField = document.querySelector<HTMLInputElement>("#units");
   const pipField = document.querySelector<HTMLSelectElement>("#pip-size");
+  const unitsLabel = document.querySelector<HTMLElement>("#units-label");
+  const unitsHelp = document.querySelector<HTMLElement>("#units-help");
   const accountField = document.querySelector<HTMLSelectElement>("#account");
   const conversionWrap = document.querySelector<HTMLElement>("#conversion-wrap");
   const conversionField = document.querySelector<HTMLInputElement>("#conversion");
@@ -141,7 +143,7 @@ const description = "Calculate the value of a forex pip in your trading account 
     EURAUD:{base:"EUR",quote:"AUD",rate:"1.65000",units:"5000",pip:"0.0001"},GBPAUD:{base:"GBP",quote:"AUD",rate:"1.95000",units:"5000",pip:"0.0001"},
     EURCHF:{base:"EUR",quote:"CHF",rate:"0.96000",units:"5000",pip:"0.0001"},GBPCHF:{base:"GBP",quote:"CHF",rate:"1.12000",units:"5000",pip:"0.0001"},
     AUDJPY:{base:"AUD",quote:"JPY",rate:"97.500",units:"5000",pip:"0.01"},
-    XAUUSD:{base:"XAU",quote:"USD",rate:"2350.00",units:"100",pip:"0.01"},XAGUSD:{base:"XAG",quote:"USD",rate:"28.00",units:"5000",pip:"0.01"},
+    XAUUSD:{base:"XAU",quote:"USD",rate:"2350.00",units:"1",pip:"0.1"},XAGUSD:{base:"XAG",quote:"USD",rate:"28.00",units:"5000",pip:"0.01"},
     CUSTOM:{base:"BASE",quote:"QUOTE",rate:"1.0000",units:"5000",pip:"0.0001"}
   };
   const fmt = (n:number,d=2) => new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
@@ -210,6 +212,8 @@ const description = "Calculate the value of a forex pip in your trading account 
     const p=presets[pair.value];if(!p)return;
     if(rateField)rateField.value=p.rate;
     if(unitsField)unitsField.value=p.units;
+    if(unitsLabel)unitsLabel.textContent=pair.value==="XAUUSD"?"Position size (ounces)":"Position size (units)";
+    if(unitsHelp)unitsHelp.textContent=pair.value==="XAUUSD"?"Gold is entered in ounces: 1.00 oz = 0.01 standard lot (100 oz contract).":"Enter the base-currency units for forex pairs.";
     if(pipField)pipField.value=p.pip;
     void updateReferenceRates(true);
   });
@@ -235,7 +239,7 @@ const description = "Calculate the value of a forex pip in your trading account 
     const out=document.querySelector<HTMLElement>("#result");if(out)out.textContent=fmt(value,2);
     const cur=document.querySelector<HTMLElement>("#result-currency");if(cur)cur.textContent=currency;
     const set=(id:string,value:string)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-    set("result-pair",pair?.selectedOptions[0]?.text??"");set("result-units",new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(units)+" units");
+    set("result-pair",pair?.selectedOptions[0]?.text??"");set("result-units",new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(units)+(pair?.value==="XAUUSD"?" oz":" units"));
     set("result-pip",String(pip));set("quote-value",fmt(quoteValue,2)+" "+p.quote);
   });
   form?.requestSubmit();
