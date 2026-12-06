@@ -16,97 +16,63 @@ const description = "Calculate the value of a forex pip in your trading account 
 
     <section class="intro">
       <p class="eyebrow">WavesForex trading tools</p>
-      <h1>Forex Pip Value Calculator</h1>
-      <p>Estimate pip value using the latest available currency reference rates and your position size.</p>
+      <h1>XAUUSD Gold Pip Calculator</h1>
+      <p>Calculate gold pip value and estimated profit or loss using your lot size and price movement.</p>
     </section>
 
-    <section class="calculator" aria-label="Pip value calculator">
+    <section class="calculator" aria-label="XAUUSD gold pip calculator">
       <div class="form-panel">
-        <p class="eyebrow">Trade details</p>
-        <h2>Enter your trade information</h2>
+        <p class="eyebrow">Gold trade details</p>
+        <h2>Enter your XAUUSD trade</h2>
         <form id="pip-form">
-          <label class="field">
-            <span>Currency pair / instrument</span>
-            <select id="pair">
-              <optgroup label="Major currency pairs">
-                <option value="EURUSD" selected>EUR/USD</option><option value="GBPUSD">GBP/USD</option>
-                <option value="AUDUSD">AUD/USD</option><option value="NZDUSD">NZD/USD</option>
-                <option value="USDJPY">USD/JPY</option><option value="USDCHF">USD/CHF</option><option value="USDCAD">USD/CAD</option>
-              </optgroup>
-              <optgroup label="Popular cross pairs">
-                <option value="EURGBP">EUR/GBP</option><option value="EURJPY">EUR/JPY</option>
-                <option value="GBPJPY">GBP/JPY</option><option value="EURAUD">EUR/AUD</option>
-                <option value="GBPAUD">GBP/AUD</option><option value="EURCHF">EUR/CHF</option>
-                <option value="GBPCHF">GBP/CHF</option><option value="AUDJPY">AUD/JPY</option>
-              </optgroup>
-              <optgroup label="Metals">
-                <option value="XAUUSD">XAU/USD — Gold</option><option value="XAGUSD">XAG/USD — Silver</option>
-              </optgroup>
-              <option value="CUSTOM">Custom instrument</option>
-            </select>
-          </label>
-
+          <div class="field">
+            <span>Instrument</span>
+            <input type="text" value="XAUUSD — Gold / US Dollar" readonly />
+          </div>
           <div class="two-cols">
-            <label class="field"><span>Exchange rate / price</span><input id="rate" type="number" min="0.00000001" step="any" value="1.08500" required /><small>Forex pairs load the latest available reference rate automatically. You can enter a broker price instead.</small><small id="rate-status" class="rate-status" role="status" aria-live="polite">Loading reference rates…</small></label>
-            <label class="field"><span id="units-label">Position size (units)</span><input id="units" type="number" min="0.000001" step="any" value="5000" required /><small id="units-help">Default: 5,000 units. Change this to match your instrument and broker.</small></label>
+            <label class="field"><span>Gold price ($)</span><input id="rate" type="number" min="0.01" step="0.01" value="3200" required /><small>Enter the current XAUUSD price from your broker.</small></label>
+            <label class="field"><span>Lot size</span><input id="lots" type="number" min="0.01" max="1000" step="0.01" value="0.01" required /><small>0.01 lot = 1 ounce, based on a 100 oz standard lot.</small></label>
           </div>
-
           <div class="two-cols">
-            <label class="field"><span>Account currency</span>
-              <select id="account">
-                <option value="USD" selected>USD — US Dollar</option><option value="EUR">EUR — Euro</option>
-                <option value="GBP">GBP — British Pound</option><option value="INR">INR — Indian Rupee</option>
-                <option value="JPY">JPY — Japanese Yen</option><option value="AUD">AUD — Australian Dollar</option>
-                <option value="CAD">CAD — Canadian Dollar</option><option value="CHF">CHF — Swiss Franc</option>
-                <option value="NZD">NZD — New Zealand Dollar</option>
-              </select>
-            </label>
-            <label class="field"><span>Pip size</span>
-              <select id="pip-size"><option value="0.0001" selected>0.0001 — most forex pairs</option><option value="0.01">0.01 — JPY pairs / custom</option><option value="0.1">0.1 — Gold (XAUUSD) / custom</option><option value="1">1.0 — custom</option></select>
-              <small>For XAUUSD, this calculator uses a $0.10 pip: a $1.00 gold move equals 10 pips.</small>
-            </label>
+            <label class="field"><span>Entry price ($)</span><input id="entry" type="number" min="0.01" step="0.01" value="3200" required /></label>
+            <label class="field"><span>Exit price ($)</span><input id="exit" type="number" min="0.01" step="0.01" value="3201" required /></label>
           </div>
-
-          <div id="conversion-wrap" class="field conversion-field" hidden>
-            <span>Quote currency to account currency conversion rate</span>
-            <input id="conversion" type="number" min="0.00000001" step="any" value="1" />
-            <small id="conversion-help">Enter how many units of your account currency equal 1 unit of the pair's quote currency. For example, if quote currency is USD and account currency is INR, enter the USD/INR rate.</small>
-          </div>
-
-          <button type="submit" class="calculate-button">Calculate pip value <span aria-hidden="true">→</span></button>
+          <p class="field"><small>Gold pip convention: 1 pip = $0.10 price movement. A $1.00 move = 10 pips.</small></p>
+          <button type="submit" class="calculate-button">Calculate gold pip value <span aria-hidden="true">→</span></button>
           <p id="error" class="error" role="alert" aria-live="polite"></p>
         </form>
       </div>
 
       <aside class="result-panel" aria-live="polite">
-        <p class="eyebrow">Your result</p>
-        <h2>Value per pip</h2>
-        <p class="result-caption">For the position size entered</p>
-        <div class="result-number"><span id="result">10.00</span><span id="result-currency">USD</span></div>
+        <p class="eyebrow">Your result · XAUUSD</p>
+        <h2>Estimated trade P/L</h2>
+        <p class="result-caption">Based on the entry, exit and lot size entered</p>
+        <div class="result-number"><span id="profit">$1.00</span><span>USD</span></div>
         <div class="result-details">
-          <div><span>Pair</span><strong id="result-pair">EUR/USD</strong></div>
-          <div><span>Position size</span><strong id="result-units">100,000 units</strong></div>
-          <div><span>Pip size</span><strong id="result-pip">0.0001</strong></div>
-          <div><span>Value in quote currency</span><strong id="quote-value">10.00 USD</strong></div>
+          <div><span>Pip value</span><strong id="pip-value">$0.10 / pip</strong></div>
+          <div><span>Price movement</span><strong id="price-move">$1.00</strong></div>
+          <div><span>Movement in pips</span><strong id="pips">10 pips</strong></div>
+          <div><span>Position size</span><strong id="position">0.01 lot (1 oz)</strong></div>
+          <div><span>Direction</span><strong id="direction">Profit</strong></div>
         </div>
-        <p class="result-note">Currency conversions use the latest available reference rates, not live trading quotes. Rates may be delayed; broker prices and contract specifications can differ.</p>
+        <p class="result-note">This is an estimate before spread, commission, swaps and slippage. Confirm your broker's gold contract size; this calculator assumes 1 standard lot = 100 troy ounces.</p>
       </aside>
     </section>
 
     <section class="explain">
       <article>
-        <p class="eyebrow">The formula</p><h2>How pip value is calculated</h2>
-        <p>For a standard forex pair, the pip value in the quote currency is the position size multiplied by the pip size. The result is then converted into your account currency when needed.</p>
-        <div class="formula">Pip value = Position size × Pip size × Conversion rate</div>
-        <p>For XAUUSD, this calculator treats position size as gold ounces (1 standard lot = 100 oz). At 0.01 lot (1 oz), a $0.10 pip is worth $0.10; a $1.00 move equals 10 pips and produces an estimated $1.00 profit or loss before costs. For example, 5,000 EUR/USD units with a 0.0001 pip size gives a pip value of 0.50 USD per pip.</p>
+        <p class="eyebrow">The XAUUSD formula</p><h2>How gold pip value works</h2>
+        <p>This calculator defines one gold pip as a $0.10 movement in XAUUSD. It assumes one standard lot represents 100 ounces of gold.</p>
+        <div class="formula">Pip value = Lot size × 100 oz × $0.10</div>
+        <p>For 0.01 lot, the position represents 1 ounce. Each $0.10 move is worth $0.10, while a $1.00 move equals 10 pips and is worth $1.00 (before trading costs).</p>
       </article>
       <article>
-        <p class="eyebrow">Important</p><h2>Use the correct broker specifications</h2>
-        <p>Forex pip conventions are generally 0.0001 for most pairs and 0.01 for JPY pairs. For XAUUSD, this calculator uses a $0.10 pip and a 100 oz standard lot: 0.01 lot = 1 oz, so each $1.00 gold move is 10 pips and is worth $1.00 per 0.01 lot. Silver, indices and other CFDs may use different contract sizes and tick conventions. Confirm your broker's specifications.</p>
-        <p>The calculator retrieves the latest available reference rates for supported currencies. These are not streaming market prices. If a rate is unavailable, enter the conversion rate manually. Gold and silver prices should be taken from your broker.</p>
+        <p class="eyebrow">Example</p><h2>Gold moves from $3,200 to $3,201</h2>
+        <p>With a 0.01 lot position, the $1.00 upward move equals 10 pips. At $0.10 per pip, the estimated profit is $1.00. A downward move of the same size would produce an estimated loss of $1.00 for a buy position.</p>
+        <p>Enter your actual entry and exit prices to calculate the movement and estimated result for your trade.</p>
       </article>
     </section>
-    <p class="disclaimer">Educational use only. This tool provides an estimate, not financial advice or a trading recommendation. Actual pip or tick values may differ due to broker contract specifications, currency conversion, fees and market conditions.</p>
+    <p class="disclaimer">Educational use only. This calculator is limited to XAUUSD and provides estimates, not financial advice or a trading recommendation. Actual results depend on broker contract specifications, spread, commissions, swaps and execution.</p>
   </main>
   <Footer />
 </Layout>
@@ -122,125 +88,50 @@ const description = "Calculate the value of a forex pip in your trading account 
 </style>
 
 <script>
-  const pair = document.querySelector<HTMLSelectElement>("#pair");
-  const rateField = document.querySelector<HTMLInputElement>("#rate");
-  const unitsField = document.querySelector<HTMLInputElement>("#units");
-  const pipField = document.querySelector<HTMLSelectElement>("#pip-size");
-  const unitsLabel = document.querySelector<HTMLElement>("#units-label");
-  const unitsHelp = document.querySelector<HTMLElement>("#units-help");
-  const accountField = document.querySelector<HTMLSelectElement>("#account");
-  const conversionWrap = document.querySelector<HTMLElement>("#conversion-wrap");
-  const conversionField = document.querySelector<HTMLInputElement>("#conversion");
-  const conversionHelp = document.querySelector<HTMLElement>("#conversion-help");
   const form = document.querySelector<HTMLFormElement>("#pip-form");
+  const priceField = document.querySelector<HTMLInputElement>("#rate");
+  const lotsField = document.querySelector<HTMLInputElement>("#lots");
+  const entryField = document.querySelector<HTMLInputElement>("#entry");
+  const exitField = document.querySelector<HTMLInputElement>("#exit");
   const error = document.querySelector<HTMLElement>("#error");
-  const presets: Record<string,{base:string;quote:string;rate:string;units:string;pip:string}> = {
-    EURUSD:{base:"EUR",quote:"USD",rate:"1.08500",units:"5000",pip:"0.0001"},GBPUSD:{base:"GBP",quote:"USD",rate:"1.27000",units:"5000",pip:"0.0001"},
-    AUDUSD:{base:"AUD",quote:"USD",rate:"0.65000",units:"5000",pip:"0.0001"},NZDUSD:{base:"NZD",quote:"USD",rate:"0.61000",units:"5000",pip:"0.0001"},
-    USDJPY:{base:"USD",quote:"JPY",rate:"150.000",units:"5000",pip:"0.01"},USDCHF:{base:"USD",quote:"CHF",rate:"0.88000",units:"5000",pip:"0.0001"},
-    USDCAD:{base:"USD",quote:"CAD",rate:"1.35000",units:"5000",pip:"0.0001"},EURGBP:{base:"EUR",quote:"GBP",rate:"0.85000",units:"5000",pip:"0.0001"},
-    EURJPY:{base:"EUR",quote:"JPY",rate:"162.000",units:"5000",pip:"0.01"},GBPJPY:{base:"GBP",quote:"JPY",rate:"190.000",units:"5000",pip:"0.01"},
-    EURAUD:{base:"EUR",quote:"AUD",rate:"1.65000",units:"5000",pip:"0.0001"},GBPAUD:{base:"GBP",quote:"AUD",rate:"1.95000",units:"5000",pip:"0.0001"},
-    EURCHF:{base:"EUR",quote:"CHF",rate:"0.96000",units:"5000",pip:"0.0001"},GBPCHF:{base:"GBP",quote:"CHF",rate:"1.12000",units:"5000",pip:"0.0001"},
-    AUDJPY:{base:"AUD",quote:"JPY",rate:"97.500",units:"5000",pip:"0.01"},
-    XAUUSD:{base:"XAU",quote:"USD",rate:"2350.00",units:"1",pip:"0.1"},XAGUSD:{base:"XAG",quote:"USD",rate:"28.00",units:"5000",pip:"0.01"},
-    CUSTOM:{base:"BASE",quote:"QUOTE",rate:"1.0000",units:"5000",pip:"0.0001"}
-  };
-  const fmt = (n:number,d=2) => new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
-  const rateStatus = document.querySelector<HTMLElement>('#rate-status');
-  let rateRequest = 0;
-  const isCurrencyCode = (code:string) => /^[A-Z]{3}$/.test(code) && !['XAU','XAG','BASE','QUOTE'].includes(code);
-  const fetchReferenceRate = async (base:string, quote:string) => {
-    const response = await fetch('https://api.frankfurter.dev/v2/rate/' + base.toLowerCase() + '/' + quote.toLowerCase());
-    if (!response.ok) throw new Error('Reference rate unavailable');
-    const data = await response.json();
-    if (!Number.isFinite(data.rate) || data.rate <= 0 || !data.date) throw new Error('Invalid reference rate');
-    return data as {rate:number;date:string};
-  };
-  const updateReferenceRates = async (fetchPairRate:boolean) => {
-    if(!pair||!accountField||!rateField||!conversionWrap||!conversionField)return;
-    const requestId = ++rateRequest;
-    const p = presets[pair.value];
-    const account = accountField.value;
-    const pairIsFx = isCurrencyCode(p.base) && isCurrencyCode(p.quote);
-    let latestDate = '';
-    let pairRateAvailable = false;
-    if(rateStatus) rateStatus.textContent = 'Fetching latest available reference rates…';
-    if(fetchPairRate && pairIsFx) {
-      try {
-        const pairData = await fetchReferenceRate(p.base,p.quote);
-        if(requestId !== rateRequest)return;
-        rateField.value = String(pairData.rate);
-        latestDate = pairData.date;
-        pairRateAvailable = true;
-      } catch {
-        if(requestId !== rateRequest)return;
-      }
-    }
-    const currentRate = Number(rateField.value);
-    if(p.quote === account) {
-      conversionField.value = '1';
-      conversionWrap.hidden = true;
-    } else if(p.base === account) {
-      if(currentRate > 0) conversionField.value = String(1/currentRate);
-      conversionWrap.hidden = true;
-    } else if(isCurrencyCode(p.quote) && isCurrencyCode(account)) {
-      try {
-        const conversionData = await fetchReferenceRate(p.quote,account);
-        if(requestId !== rateRequest)return;
-        conversionField.value = String(conversionData.rate);
-        conversionWrap.hidden = false;
-        if(conversionData.date > latestDate) latestDate = conversionData.date;
-      } catch {
-        if(requestId !== rateRequest)return;
-        conversionField.value = '';
-        conversionWrap.hidden = false;
-      }
-    } else {
-      conversionWrap.hidden = false;
-    }
-    if(requestId !== rateRequest)return;
-    if(conversionHelp) conversionHelp.textContent = 'Enter how many ' + account + ' units equal 1 ' + p.quote + '. This field is auto-filled with the latest reference rate. You can override it with your own conversion rate.';
-    if(rateStatus) {
-      if(pairIsFx && pairRateAvailable) rateStatus.textContent = 'Reference rate date: ' + latestDate + '. Not an intraday trading quote.';
-      else if(pairIsFx) rateStatus.textContent = 'Could not fetch a reference rate. The editable rate above is being used.';
-      else rateStatus.textContent = 'Enter the current price from your broker. Currency conversion is fetched separately when available.';
-    }
-    form?.requestSubmit();
-  };
-  pair?.addEventListener('change',()=>{
-    const p=presets[pair.value];if(!p)return;
-    if(rateField)rateField.value=p.rate;
-    if(unitsField)unitsField.value=p.units;
-    if(unitsLabel)unitsLabel.textContent=pair.value==="XAUUSD"?"Position size (ounces)":"Position size (units)";
-    if(unitsHelp)unitsHelp.textContent=pair.value==="XAUUSD"?"Gold is entered in ounces: 1.00 oz = 0.01 standard lot (100 oz contract).":"Enter the base-currency units for forex pairs.";
-    if(pipField)pipField.value=p.pip;
-    void updateReferenceRates(true);
-  });
-  accountField?.addEventListener('change',()=>void updateReferenceRates(false));
-  rateField?.addEventListener('input',()=>{
-    if(pair && accountField && conversionField && presets[pair.value].base===accountField.value) {
-      const currentRate=Number(rateField.value);
-      conversionField.value=currentRate>0?String(1/currentRate):'';
-    }
-  });
-  void updateReferenceRates(true);
+  const fmt = (n:number) => new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 
-  form?.addEventListener("submit",event=>{
-    event.preventDefault();if(error)error.textContent="";
-    const p=presets[pair?.value??"EURUSD"];const rate=Number(rateField?.value);const units=Number(unitsField?.value);const pip=Number(pipField?.value);
-    if(!p||![rate,units,pip].every(v=>Number.isFinite(v)&&v>0)){if(error)error.textContent="Enter valid positive values for the exchange rate, position size and pip size.";return;}
-    let conversion=1;
-    if(p.quote===accountField?.value) conversion=1;
-    else if(p.base===accountField?.value) conversion=1/rate;
-    else conversion=Number(conversionField?.value);
-    if(!Number.isFinite(conversion)||conversion<=0){if(error)error.textContent="Enter a valid quote-to-account currency conversion rate.";return;}
-    const quoteValue=units*pip;const value=quoteValue*conversion;const currency=accountField?.value??"USD";
-    const out=document.querySelector<HTMLElement>("#result");if(out)out.textContent=fmt(value,2);
-    const cur=document.querySelector<HTMLElement>("#result-currency");if(cur)cur.textContent=currency;
-    const set=(id:string,value:string)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-    set("result-pair",pair?.selectedOptions[0]?.text??"");set("result-units",new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(units)+(pair?.value==="XAUUSD"?" oz":" units"));
-    set("result-pip",String(pip));set("quote-value",fmt(quoteValue,2)+" "+p.quote);
+  const calculate = () => {
+    if (!lotsField || !entryField || !exitField || !priceField) return;
+    const lots = Number(lotsField.value);
+    const entry = Number(entryField.value);
+    const exit = Number(exitField.value);
+    const currentPrice = Number(priceField.value);
+    if (![lots,entry,exit,currentPrice].every(n => Number.isFinite(n) && n > 0)) {
+      if (error) error.textContent = "Enter valid positive values for gold price, lot size, entry and exit.";
+      return;
+    }
+    if (lots < 0.01) {
+      if (error) error.textContent = "Minimum lot size is 0.01.";
+      return;
+    }
+    if (error) error.textContent = "";
+    const ounces = lots * 100;
+    const pipValue = ounces * 0.10;
+    const movement = exit - entry;
+    const pips = movement / 0.10;
+    const profit = movement * ounces;
+    const set = (id:string, value:string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    set("profit",(profit >= 0 ? "+$" : "-$") + fmt(Math.abs(profit)));
+    set("pip-value","$" + fmt(pipValue) + " / pip");
+    set("price-move",(movement >= 0 ? "+$" : "-$") + fmt(Math.abs(movement)));
+    set("pips",fmt(Math.abs(pips)) + " pips " + (movement >= 0 ? "up" : "down"));
+    set("position",fmt(lots) + " lot (" + fmt(ounces) + " oz)");
+    set("direction",profit > 0 ? "Profit" : profit < 0 ? "Loss" : "Break-even");
+  };
+
+  form?.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate();
   });
-  form?.requestSubmit();
+  [priceField,lotsField,entryField,exitField].forEach(field => field?.addEventListener("input",calculate));
+  calculate();
 </script>
