@@ -108,9 +108,9 @@ const description = "Calculate XAUUSD gold pip value, estimated trade profit or 
   };
   const updateSuggestedLot = () => {
     const suggested = suggestedLot();
-    if (suggestedLotEl) suggestedLotEl.textContent = suggested > 0 ? "Suggested lot: " + suggested.toFixed(3).replace(/0+$/, "").replace(/\\.$/, "") : "Enter valid capital";
+    if (suggestedLotEl) suggestedLotEl.textContent = suggested > 0 ? "Suggested lot: " + suggestedString(Number(suggested.toFixed(3))) : "Enter valid capital";
     const set = (id:string, value:string) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-    set("suggested-result", suggested > 0 ? suggested.toFixed(3).replace(/0+$/, "").replace(/\\.$/, "") + " lot" : "—");
+    set("suggested-result", suggested > 0 ? suggestedString(Number(suggested.toFixed(3))) + " lot" : "—");
     set("capital-result", Number.isFinite(Number(capitalField?.value)) && Number(capitalField?.value) > 0 ? "$" + fmt(Number(capitalField?.value)) : "—");
   };
   const calculate = () => {
