@@ -34,7 +34,7 @@ import Footer from "@/components/Footer.astro";
       <div class="input-grid">
         <label class="field">
           <span>Previous account peak</span>
-          <div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="peak" type="number" min="0.01" step="any" value="10000" inputmode="decimal" /></div>
+          <div class="input-wrap"><span id="currency-symbol" class="currency-symbol" aria-hidden="true">$</span><input id="peak" type="number" min="0.01" step="any" value="10000" inputmode="decimal" /></div>
           <small>Your account's previous high-water mark.</small>
         </label>
         <label class="field">
@@ -132,6 +132,7 @@ import Footer from "@/components/Footer.astro";
   const targetOutput = document.querySelector<HTMLElement>("#target");
   const equityPercentOutput = document.querySelector<HTMLElement>("#equity-percent");
   const equityBar = document.querySelector<HTMLElement>("#equity-bar");
+  const currencySymbol = document.querySelector<HTMLElement>("#currency-symbol");
   const resetButton = document.querySelector<HTMLButtonElement>("#reset");
 
   function formatMoney(value: number, currency: string) {
@@ -151,6 +152,13 @@ import Footer from "@/components/Footer.astro";
     const peak = Number(peakInput.value);
     const current = Number(currentInput.value);
     const currency = currencyInput.value;
+    if (currencySymbol) {
+      try {
+        currencySymbol.textContent = new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 0 }).formatToParts(0).find(part => part.type === "currency")?.value ?? currency;
+      } catch {
+        currencySymbol.textContent = currency;
+      }
+    }
 
     if (!Number.isFinite(peak) || !Number.isFinite(current) || peak <= 0 || current < 0) {
       validation.textContent = "Enter a previous peak greater than zero and a current equity of zero or more.";
