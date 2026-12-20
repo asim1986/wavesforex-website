@@ -47,7 +47,7 @@ In a typical bullish impulse, the market advances through five waves. Waves 1, 3
 
 ![Illustration of the five-wave impulse pattern](/images/elliott-wave-impulse.svg)
 
-*Elliott Wave diagram by Masur, Wikimedia Commons. Licensed under CC BY 2.5; see the image credits below.*
+*Original simplified illustration created for WavesForex.*
 
 ### Wave 1: The first move
 
@@ -83,7 +83,7 @@ After a five-wave impulse, a correction may develop in three parts: A, B and C.
 
 ![Illustration of the ABC corrective pattern](/images/elliott-wave-correction.svg)
 
-*Elliott 5-3 illustration by Galaxy4, Wikimedia Commons. See the image credits below for its Creative Commons licence.*
+*Original simplified illustration created for WavesForex.*
 
 - **Wave A:** the first movement against the previous trend.
 - **Wave B:** a partial move back in the direction of the previous trend.
