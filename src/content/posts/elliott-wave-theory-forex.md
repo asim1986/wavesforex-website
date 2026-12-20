@@ -19,7 +19,12 @@ ogImage: "/images/elliott-wave-featured.svg"
 
 *Elliott Wave Theory gives chart readers a framework for studying how trending movements and corrections can form larger market structures. Learn the 5-3 pattern, its essential rules and the role of Fibonacci ratios.*
 
-![Elliott Wave Theory educational cover illustration](/images/elliott-wave-featured.svg)
+<img
+  src="/images/elliott-wave-featured.svg"
+  alt="Elliott Wave Theory educational cover illustration"
+  loading="lazy"
+  decoding="async"
+/>
 
 Have you noticed how a market can move strongly in one direction, pause, pull back and then continue? Price rarely travels in a perfectly straight line. Technical analysts study these alternating movements to understand the structure behind a chart.
 
@@ -44,7 +49,12 @@ The pattern can appear at different degrees, meaning a smaller wave structure ma
 
 In a typical bullish impulse, the market advances through five waves. Waves 1, 3 and 5 move upward, while Waves 2 and 4 are pullbacks.
 
-![Illustration of the five-wave impulse pattern](/images/elliott-wave-impulse.svg)
+<img
+  src="/images/elliott-wave-impulse.svg"
+  alt="Illustration of the five-wave impulse pattern"
+  loading="lazy"
+  decoding="async"
+/>
 
 *Original simplified illustration created for WavesForex.*
 
@@ -80,7 +90,12 @@ Once the impulse appears complete, analysts may look for a corrective phase. The
 
 After a five-wave impulse, a correction may develop in three parts: A, B and C.
 
-![Illustration of the ABC corrective pattern](/images/elliott-wave-correction.svg)
+<img
+  src="/images/elliott-wave-correction.svg"
+  alt="Illustration of the ABC corrective pattern"
+  loading="lazy"
+  decoding="async"
+/>
 
 *Original simplified illustration created for WavesForex.*
 
@@ -118,7 +133,12 @@ These are common guidelines, not mandatory targets. A Fibonacci level does not v
 
 The same concepts can be studied on currency pairs and on gold, commonly shown as XAUUSD. A useful learning exercise is to examine completed historical charts rather than trying to forecast a live move.
 
-![Elliott Wave Theory chart illustration](/images/elliott-wave-featured.svg)
+<img
+  src="/images/elliott-wave-featured.svg"
+  alt="Elliott Wave Theory chart illustration"
+  loading="lazy"
+  decoding="async"
+/>
 
 Try this educational review process:
 

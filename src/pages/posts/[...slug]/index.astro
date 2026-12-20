@@ -81,10 +81,8 @@ const tocHeadings = config.features.toc && !hideToc ? headings : [];
 
 let ogImageUrl: string | undefined;
 
-if (typeof initOgImage === "string") {
+if (initOgImage) {
   ogImageUrl = initOgImage;
-} else if (initOgImage?.src) {
-  ogImageUrl = initOgImage.src;
 }
 
 if (!ogImageUrl && config.features.dynamicOgImage) {
