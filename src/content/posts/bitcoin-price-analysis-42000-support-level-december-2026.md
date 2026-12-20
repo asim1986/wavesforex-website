@@ -10,6 +10,7 @@ tags:
   - technical-analysis
   - crypto-market
 description: "Bitcoin rebounded towards $45,000 after testing a major low. Is the $40,800 area becoming an important support zone? See the key BTC levels."
+ogImage: "https://images.unsplash.com/photo-1671550876211-70b72fbd17f0?auto=format&fit=crop&w=1600&q=85"
 ---
 
 ![Gold Bitcoin coin against a dark background](https://images.unsplash.com/photo-1671550876211-70b72fbd17f0?auto=format&fit=crop&w=1600&q=85)

@@ -10,6 +10,7 @@ tags:
   - forex-fundamentals
   - economic-data
 description: "The November 2026 US jobs report showed payroll employment essentially unchanged. Explore the key figures and why employment, wages and upcoming inflation data matter to currency markets."
+ogImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&fm=jpg&w=1600&q=80"
 ---
 
 <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&fm=jpg&w=1600&q=80" alt="Financial documents and calculator on a desk, illustrating economic data analysis" width="1600" height="900" loading="eager" decoding="async" style="display:block;width:100%;height:auto;max-width:100%;border-radius:12px;" />

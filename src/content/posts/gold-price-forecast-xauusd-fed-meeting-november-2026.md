@@ -12,6 +12,7 @@ tags:
   - commodities
   - market-analysis
 description: "Gold rebounded above $3,640 after a sharp correction. Explore the US dollar, Fed rate expectations and key XAU/USD support and resistance levels."
+ogImage: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&fm=jpg&w=1600&q=80"
 ---
 
 <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&fm=jpg&w=1600&q=80" alt="Stacked gold bullion bars for the XAU/USD gold price analysis" width="1600" height="900" loading="eager" decoding="async" style="display:block;width:100%;height:auto;max-width:100%;border-radius:12px;" />

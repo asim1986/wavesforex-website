@@ -9,12 +9,12 @@ type Props = {
 } & CollectionEntry<"posts">;
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
-const { title, description, featured, ogImage, ...props } = data;
+const { title, description, ogImage, ...props } = data;
 const articleUrl = getPostUrl(id, filePath, Astro.currentLocale);
 ---
 
 <li class="group">
-  {featured && typeof ogImage === "string" && (
+  {typeof ogImage === "string" && (
     <a href={articleUrl} class="mb-4 block overflow-hidden rounded-xl" aria-label={`Open featured article: ${title}`}>
       <img src={ogImage} alt={`Featured illustration for ${title}`} loading="eager" decoding="async" class="aspect-[16/7] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
     </a>
