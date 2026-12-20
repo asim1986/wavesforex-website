@@ -3,7 +3,7 @@ title: "Elliott Wave Theory in Forex: A Beginner’s Guide to 5-3 Wave Patterns"
 author: "Waves Forex"
 pubDatetime: 2026-12-20T00:00:00Z
 slug: elliott-wave-theory-forex
-featured: false
+featured: true
 draft: false
 tags:
   - forex
@@ -13,14 +13,14 @@ tags:
   - fibonacci
   - beginner guide
 description: "Learn Elliott Wave Theory in Forex with this beginner-friendly guide to the five-wave impulse, ABC correction, three impulse rules and Fibonacci relationships."
-ogImage: "https://images.pexels.com/photos/12955791/pexels-photo-12955791.jpeg?cs=srgb&dl=pexels-freestockpro-12955791.jpg&fm=jpg"
+ogImage: "/images/elliott-wave-featured.svg"
 ---
 
 # Elliott Wave Theory in Forex: A Beginner’s Guide to 5-3 Wave Patterns
 
 *Elliott Wave Theory gives chart readers a framework for studying how trending movements and corrections can form larger market structures. Learn the 5-3 pattern, its essential rules and the role of Fibonacci ratios.*
 
-![Financial market chart displayed on a trading screen](https://images.pexels.com/photos/12955791/pexels-photo-12955791.jpeg?cs=srgb&dl=pexels-freestockpro-12955791.jpg&fm=jpg)
+![Elliott Wave Theory educational cover illustration](/images/elliott-wave-featured.svg)
 
 Have you noticed how a market can move strongly in one direction, pause, pull back and then continue? Price rarely travels in a perfectly straight line. Technical analysts study these alternating movements to understand the structure behind a chart.
 
@@ -45,7 +45,7 @@ The pattern can appear at different degrees, meaning a smaller wave structure ma
 
 In a typical bullish impulse, the market advances through five waves. Waves 1, 3 and 5 move upward, while Waves 2 and 4 are pullbacks.
 
-![Elliott Wave five-wave and corrective pattern diagram](https://upload.wikimedia.org/wikipedia/commons/f/f0/Elliott_wave.svg)
+![Illustration of the five-wave impulse pattern](/images/elliott-wave-impulse.svg)
 
 *Elliott Wave diagram by Masur, Wikimedia Commons. Licensed under CC BY 2.5; see the image credits below.*
 
@@ -81,7 +81,7 @@ Once the impulse appears complete, analysts may look for a corrective phase. The
 
 After a five-wave impulse, a correction may develop in three parts: A, B and C.
 
-![Elliott Wave 5-3 pattern with ABC correction](https://upload.wikimedia.org/wikipedia/commons/9/9d/Elliott_onda_5_3.jpg)
+![Illustration of the ABC corrective pattern](/images/elliott-wave-correction.svg)
 
 *Elliott 5-3 illustration by Galaxy4, Wikimedia Commons. See the image credits below for its Creative Commons licence.*
 
@@ -119,7 +119,7 @@ These are common guidelines, not mandatory targets. A Fibonacci level does not v
 
 The same concepts can be studied on currency pairs and on gold, commonly shown as XAUUSD. A useful learning exercise is to examine completed historical charts rather than trying to forecast a live move.
 
-![Financial charts on a computer screen](https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=85)
+![Elliott Wave Theory chart illustration](/images/elliott-wave-featured.svg)
 
 Try this educational review process:
 
@@ -193,12 +193,9 @@ The most useful habit for a learner is to study completed charts, label only the
 
 ---
 
-## Image credits and licences
+## Image credits
 
-- **Elliott Wave diagram:** Masur, [Elliott wave.svg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elliott_wave.svg), licensed under [Creative Commons Attribution 2.5 Generic (CC BY 2.5)](https://creativecommons.org/licenses/by/2.5/). Credit the creator and link to the licence. Indicate if the image is modified.
-- **5-3 wave illustration:** Galaxy4, [Elliott onda 5 3.jpg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elliott_onda_5_3.jpg). Check the file page for the exact licence and attribution requirements before modifying or redistributing the image.
-- **Trading-screen photograph:** [Pexels photo 12955791](https://www.pexels.com/photo/a-board-with-data-12955791/), available under the [Pexels licence](https://www.pexels.com/license/).
-- **Financial-chart photograph:** [Unsplash photo](https://unsplash.com/), available under the [Unsplash licence](https://unsplash.com/license/).
+The Elliott Wave illustrations in this article were created for WavesForex and are hosted on this website. They are simplified educational diagrams, not live market data.
 
 ## Disclaimer
 
