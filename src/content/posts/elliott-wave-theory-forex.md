@@ -1,5 +1,5 @@
 ---
-title: "Elliott Wave Theory in Forex: A Beginner’s Guide to 5-3 Wave Patterns"
+title: "Elliott Wave Theory in Forex: A Beginner’s Guide"
 author: "Waves Forex"
 pubDatetime: 2026-12-20T00:00:00Z
 slug: elliott-wave-theory-forex
@@ -12,11 +12,10 @@ tags:
   - elliott wave theory
   - fibonacci
   - beginner guide
-description: "Learn Elliott Wave Theory in Forex with this beginner-friendly guide to the five-wave impulse, ABC correction, three impulse rules and Fibonacci relationships."
+description: "Understand Elliott Wave Theory in Forex, including five-wave impulses, ABC corrections, key rules and Fibonacci relationships, in this beginner-friendly guide."
 ogImage: "/images/elliott-wave-featured.svg"
 ---
 
-# Elliott Wave Theory in Forex: A Beginner’s Guide to 5-3 Wave Patterns
 
 *Elliott Wave Theory gives chart readers a framework for studying how trending movements and corrections can form larger market structures. Learn the 5-3 pattern, its essential rules and the role of Fibonacci ratios.*
 
