@@ -1,0 +1,103 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+---
+
+<Layout
+  title="Economic Calendar Guide | WavesForex"
+  description="Learn how economic calendars work and understand key economic indicators, event impact levels, and actual, forecast, and previous data."
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Economic Calendar Guide" class="app-prose">
+    <p>
+      Economic calendars organize scheduled government, central-bank, and
+      industry data releases. They help readers understand when important
+      economic information is published and what each release measures.
+    </p>
+
+    <h2>How to read an economic calendar</h2>
+    <ul>
+      <li><strong>Date and time:</strong> When the release is scheduled. Always check the calendar's selected time zone.</li>
+      <li><strong>Country or region:</strong> The economy publishing the information.</li>
+      <li><strong>Currency:</strong> A shorthand commonly associated with that economy, such as USD, EUR, or GBP.</li>
+      <li><strong>Event:</strong> The name of the report, announcement, or central-bank decision.</li>
+      <li><strong>Impact:</strong> A provider's estimate of how closely an event is watched. Impact labels are not guarantees of market movement.</li>
+      <li><strong>Previous:</strong> The value reported for the prior period, which may later be revised.</li>
+      <li><strong>Forecast:</strong> A consensus estimate collected before publication; it is not the official result.</li>
+      <li><strong>Actual:</strong> The newly published value. Some releases are revised in later updates.</li>
+    </ul>
+
+    <h2>Common economic indicators</h2>
+    <h3>Inflation and consumer prices (CPI)</h3>
+    <p>
+      The Consumer Price Index tracks changes in the prices households pay
+      for a basket of goods and services. It is one measure used to assess
+      inflation.
+    </p>
+
+    <h3>Employment reports</h3>
+    <p>
+      Employment releases can include payroll growth, the unemployment rate,
+      and wage measures. They provide information about labour-market
+      conditions.
+    </p>
+
+    <h3>Gross Domestic Product (GDP)</h3>
+    <p>
+      GDP estimates the value of goods and services produced in an economy
+      over a period. Reports may include quarterly growth and revisions.
+    </p>
+
+    <h3>Central-bank interest-rate decisions</h3>
+    <p>
+      Central banks publish policy decisions and, in some cases, statements,
+      projections, and meeting minutes. These materials explain how
+      policymakers assess inflation, employment, and economic conditions.
+    </p>
+
+    <h3>Purchasing Managers' Index (PMI)</h3>
+    <p>
+      PMI surveys summarize business activity and expectations in sectors
+      such as manufacturing and services. The methodology and threshold
+      interpretation depend on the publisher.
+    </p>
+
+    <h2>Why actual, forecast, and previous values differ</h2>
+    <p>
+      These fields describe different things: the previous period's reported
+      result, an estimate made before publication, and the newly released
+      figure. Comparing them can help readers understand what changed, but
+      one number alone rarely explains the broader economic picture.
+    </p>
+
+    <h2>Time zones and revisions</h2>
+    <p>
+      Calendar providers may display event times in your device's local time
+      or in a selected time zone. Daylight-saving changes can affect the
+      difference between regions. Economic data can also be revised, so
+      check the publisher's latest release when accuracy matters.
+    </p>
+
+    <h2>Use reliable primary sources</h2>
+    <ul>
+      <li><a href="https://www.bls.gov/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics</a> — employment and consumer price data.</li>
+      <li><a href="https://www.bea.gov/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Economic Analysis</a> — GDP and related national accounts.</li>
+      <li><a href="https://www.federalreserve.gov/monetarypolicy.htm" target="_blank" rel="noopener noreferrer">Federal Reserve</a> — U.S. monetary policy information.</li>
+      <li><a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener noreferrer">Eurostat</a> — European Union statistics.</li>
+      <li><a href="https://www.ecb.europa.eu/" target="_blank" rel="noopener noreferrer">European Central Bank</a> — euro-area monetary policy.</li>
+    </ul>
+
+    <h2>Educational disclaimer</h2>
+    <p>
+      This page is for general financial education. It is not a live data
+      feed, investment research, or a recommendation to buy or sell any
+      financial instrument. Release schedules, estimates, and reported
+      figures should be verified with the relevant official publisher.
+    </p>
+  </Main>
+  <Footer />
+</Layout>
